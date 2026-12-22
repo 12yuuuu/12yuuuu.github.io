@@ -39,7 +39,7 @@ clarity, not cleverness.
 The layout is a plain academic home page, written by hand in
 `static/css/style.css` without a framework: one 900px column; a header with the name "Ana Liu"
 (2.5em), one role line, the email and a "GitHub / LinkedIn" link row on
-the left and a 180px round portrait on the right; `h2` headings at 1.6rem
+the left and a 135px round portrait on the right; `h2` headings at 1.6rem
 with a thin underline; project and open-source rows
 (`.publication-with-teaser`) with a 180px thumbnail on the left when the
 entry has a figure, then title, an italic context line, "/"-separated
@@ -106,7 +106,7 @@ Rules from the owner's experience bank:
   preprint or code link. GenPose is shown (the owner added it back on 18
   November 2026) with no venue, like the others. The about text says "Ana Liu (Kuan-Yu Liu on my
   papers)" so the author name can be matched; the owner's title is
-  "MEng Student @ University of Toronto ECE" only. She takes part in a
+  "MEng Student at University of Toronto ECE" only. She takes part in a
   research project at LCRAIN (York University) but asked that it not
   appear as a title, role or project on the site. The ECE1388 team chip,
   IRIS, was added at her request on 21 December 2026 (finished, public
@@ -121,7 +121,9 @@ Rules from the owner's experience bank:
   before adding one (the REST API answered stale data for axi #455 on
   18 November 2026; the page showed it merged on 11 November). Merged as
   of 21 December 2026 (checked in the upstream commit history): axi #455, xls #5163, MONAI #9143, model-zoo #791
-  and Code-a-Chip #215, which appears once, under Projects.
+  and Code-a-Chip #215. The Code-a-Chip entry is under Projects only and
+  links to the submitted notebook folder, not to the pull request (owner's
+  request, 22 December 2026).
 * AXI #455: the maintainers dropped the testbench, so write "validated with
   a local testbench", not "added a testbench". Every project has a figure
   the owner supplied; the convolution-engine figure (a Sobel illustration)

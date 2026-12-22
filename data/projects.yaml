@@ -18,10 +18,9 @@
   meta: "ISSCC 2027 Code-a-Chip · GF180MCU 180 nm · Fall 2026"
   links:
     - { label: code, url: "https://github.com/sscs-ose/sscs-ose-code-a-chip.github.io/tree/main/ISSCC27/submitted_notebooks/mx_precision_lab" }
-    - { label: "submission (PR #215, merged)", url: "https://github.com/sscs-ose/sscs-ose-code-a-chip.github.io/pull/215" }
   figure:
     src: assets/projects/mxfp4-core.png
-    alt: "Block diagram of the MXFP4 core: scale decode and exponent state, four decoders, exact dot32 blocks, align and RNE control, and the W-bit accumulator, with the optional inexact flag."
+    alt: "Post-route layout of the F2 dot-product core (dot_k128_f2) in GF180MCU, about 500 by 500 micrometres, with Metal1 to Metal5 drawn in different colours."
   text: >-
     <p>A generator that takes a linear layer and an accumulation-error budget and picks the smallest GF180 dot-product core that meets it; across 14 workloads a fixed F4 accumulator misses the budget in 29 of 84 workload × budget cells and over-provisions in 32. The pipelined SystemVerilog accumulator was verified over all 129,038 RNE cases with 0 mismatches, and a C++17 cycle-accurate model matched the RTL over 64 configurations. Seven candidates were placed and routed in Yosys and LibreLane/OpenROAD with 0 DRC/LVS errors; the F2 core cut cell area 14.2% against F24.</p>
 
@@ -51,7 +50,7 @@
     - { label: code, url: "https://github.com/12yuuuu/fpga-ram-mapping" }
   figure:
     src: assets/projects/ram-mapping-area.png
-    alt: "Geometric-mean chip area against block RAM size from 1k to 128k bits, without LUTRAM and with 50% LUTRAM; both curves are lowest near 8k, and the proposed architecture lies below them."
+    alt: "Four ways to build the same 512-word by 32-bit RAM: two 8k block RAMs side by side, two 8k block RAMs stacked in depth, one 128k block RAM with one eighth of it used, and a grid of 32 LUTRAMs."
   text: >-
     <p>A mapper that places the 15,249 logical RAMs of 69 benchmark circuits onto LUTRAM and block RAMs by pricing each resource, repairing the plan and proving a lower bound. Geometric-mean area is 25.4% below a per-RAM greedy baseline in 0.92 s of CPU time, and an integer-programming check found all 69 mappings optimal among the tool’s options. The proposed LUTRAM + 4 kbit + 32 kbit architecture is 4.8% smaller than the Stratix-IV-like baseline.</p>
 
@@ -61,7 +60,7 @@
     - { label: code, url: "https://github.com/12yuuuu/mixed-wire-fpga-routing" }
   figure:
     src: assets/projects/vpr-routing-candidates.png
-    alt: "Scatter plot of 31 routing architectures: change in tile area against change in critical-path delay relative to the baseline, with the best architecture, R2, at the lower edge."
+    alt: "Two ways to connect logic-block input pins to LUTs: a full crossbar, where every pin can reach every LUT input, and a sparse crossbar, where each pin group reaches one fixed input of each LUT."
   text: >-
     <p>Wire length, connection-block flexibility and logic-block crossbars compared in VPR over 8 MCNC circuits and 5 seeds. The best of 31 candidate architectures mixes narrow length-2, narrow length-4 and upper-metal length-4 wires: area–delay product falls 4.2%, with 5.8% less critical-path delay for 1.6% more tile area. It is better than the baseline on all 8 circuits, though not yet statistically significant once the choice among 31 candidates is corrected for.</p>
 
@@ -71,7 +70,7 @@
     - { label: code, url: "https://github.com/12yuuuu/pipeline-or-share" }
   figure:
     src: assets/projects/exp-versions.png
-    alt: "Bar chart of projected device throughput for every version of the exponential unit: 48 G outputs per second for the given baseline, up to 1,281 for the pipelined designs and 248 for the shared-hardware designs."
+    alt: "Two FPGA schematics. Left: a pipeline of five multipliers and five adders with a register between every two operations. Right: one multiplier and one adder reused through a feedback loop with a register."
   text: >-
     <p>A pipelined and a shared-hardware version of a fixed-point exponential unit (fifth-order polynomial, Horner form). Pipelining to 18 stages raised Fmax from 64.46 to 853.97 MHz, the DSP block limit, and halved the DSP blocks per copy, for a projected 26.5× the baseline’s device throughput. The one-multiplier version reaches 5.1×, and the unpipelined baseline still does the most work per joule.</p>
 
@@ -93,7 +92,7 @@
     - { label: code, url: "https://github.com/12yuuuu/logicmin-cpp" }
   figure:
     src: assets/projects/logicmin-kmap.png
-    alt: "Karnaugh map of a four-variable function with don’t-cares, its prime implicants and the exact minimum cover f = b'c + a'bd + ac found by branch and bound."
+    alt: "Karnaugh map of a four-variable function with don’t-cares and its four prime implicants, b'c, a'bd, ac and the redundant cd, circled in different colours."
   text: >-
     <p>An exact two-level minimizer for single-output functions with don’t-cares: Quine–McCluskey prime implicants, then an exact branch-and-bound cover. Every output is re-checked against the specification and minimality is cross-checked against a brute-force reference; 31 tests (about 103,000 checks) run in CI on Linux and macOS. Rebuilt from a NCKU logic-design assignment.</p>
 

@@ -274,8 +274,8 @@ sup { top: -0.5em; }
 
 .header-section .avatar img {
   display: block;
-  width: 180px;
-  height: 180px;
+  width: 135px;
+  height: 135px;
   margin: 0;
   padding: 0;
   border-radius: 50%;
@@ -925,8 +925,8 @@ sup { top: -0.5em; }
   .header-section .avatar { order: -1; }
 
   .header-section .avatar img {
-    width: 120px;
-    height: 120px;
+    width: 90px;
+    height: 90px;
   }
 
   .header-section .header-text { text-align: center; }
