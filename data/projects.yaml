@@ -10,7 +10,7 @@
     - { label: "report (PDF)", url: "https://github.com/hans01c/IRIS/blob/main/docs/presentation/ECE1388_final_report.pdf" }
   figure:
     src: assets/projects/iris-core.png
-    alt: "Map of the IRIS chip core coloured by block: three memory macros on the left, and the synthesized logic on the right with the Ascon core, registers, input buffer, compute unit and memory interface."
+    alt: "Full-chip layout of IRIS: a ring of I/O pads around the core, which has three memory macros on the left and the synthesized logic on the right."
   text: >-
     <p>A compute-in-memory chip that rebuilds its key from an SRAM PUF, decrypts its weights with Ascon-AEAD128 and refuses to compute if the authentication tag fails. I designed the compute unit, the memory interface and the Ascon decryption RTL, and took the chip core and pad ring through synthesis, place and route, and signoff. Setup and hold pass at 200 MHz in three corners, the core is DRC clean, full-chip LVS is correct, and the Ascon core matches all 1,089 official test vectors.</p>
 

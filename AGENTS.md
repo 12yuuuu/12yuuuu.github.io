@@ -145,5 +145,7 @@ never inflate a course project or an internship.
 * Liver volumetry: the Dice starting point is unconfirmed (0.9167 or
   0.9238); the detail page keeps 0.9238 against the per-case oracle from
   the manuscript. Do not state the other value until the owner checks.
-* WhereNext: the title ("…Checked Explanations") and author order follow
-  the submitted PDF, not the experience bank.
+* WhereNext: the title ("…Rule-Checked Explanations") and author order (the
+  owner is fifth of eight) follow the OpenReview page, checked on 22
+  December 2026. The second author of the liver-volumetry paper is
+  Chih-Horng Wu.

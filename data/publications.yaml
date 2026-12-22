@@ -21,7 +21,7 @@
   summary: "A local measure of rank movement near the operating quantile predicts selected-set churn far better than global rank statistics: R² = 0.968 against 0.655 in the small-perturbation regime."
 
 - title: "Task-Aware Multi-Model Probability Fusion with Uncertainty-Guided Review for Reliable Liver Volumetry"
-  authors: [Kuan-Yu Liu, Chia-Hsun Wu, Chiu-Han Hsiao]
+  authors: [Kuan-Yu Liu, Chih-Horng Wu, Chiu-Han Hsiao]
   meta: "Manuscript in preparation, 2026 · first author"
   summary: "Task-aware fusion of four 2D, 2.5D and 3D U-Nets raises Dice to 0.9438 and cuts volume error from 101.6 to 69.7 mL; sending the riskiest 10% of predictions to clinicians cuts false negatives from 4.18% to 1.49%."
 
@@ -30,7 +30,7 @@
   meta: "Under review, 2026 · co-author"
   summary: "One camera measures reaction and movement time from video, with 42 ms latency, and resolves event times to within 59 ms."
 
-- title: "Request First, Habit Second: Steering Next-POI Routes with Natural-Language Requests and Checked Explanations"
-  authors: [Cheng-Ru Chou, Zong-Ze Cai, Ting-Hsuan Lin, Kuan-Yu Liu, Pei-Xuan Li, Shou-Po Tsai, Hsun-Ping Hsieh, I-Hsuan Yen]
+- title: "Request First, Habit Second: Steering Next-POI Routes with Natural-Language Requests and Rule-Checked Explanations"
+  authors: [Cheng-Ru Chou, Shou-Po Tsai, Zong-Ze Cai, Ting-Hsuan Lin, Kuan-Yu Liu, Pei-Xuan Li, Hsun-Ping Hsieh, I-Hsuan Yen]
   meta: "Demo paper, under review, 2026 · co-author"
   summary: "A map-centred next-POI route planner steered by natural-language requests, with a verifier that checks every sentence of the explanation against the evidence behind each stop and removes 99.96% of planted errors."
