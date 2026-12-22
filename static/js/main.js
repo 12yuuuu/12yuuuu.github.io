@@ -139,7 +139,33 @@ function showTab(tab) {
   });
 }
 
-/* Open the tab named in the address, if there is one. */
+/* Put a name in the address without moving the page. "push" adds a step
+   for the back button; "replace" does not. Some previews don't allow
+   either, and the page works without it. */
+function setAddress(name, how) {
+  try {
+    history[how + 'State'](null, '', '#' + name);
+  } catch (error) { /* keep the old address */ }
+}
+
+/* Open the tab that holds an entry, go to the entry and light it for a
+   moment. Returns false if there is no such entry. */
+function goToEntry(name) {
+  var entry = name && document.getElementById(name);
+  var panel = entry && entry.closest('.tab-panel');
+  if (!panel || panel === entry) {
+    return false;
+  }
+  showTab(document.getElementById(panel.getAttribute('aria-labelledby')));
+  entry.scrollIntoView();
+  entry.classList.add('is-target');
+  setTimeout(function () {
+    entry.classList.remove('is-target');
+  }, 2000);
+  return true;
+}
+
+/* Open the tab, or go to the entry, named in the address. */
 function showTabFromAddress() {
   var name = window.location.hash.slice(1);
   tabs.forEach(function (tab) {
@@ -148,13 +174,15 @@ function showTabFromAddress() {
       tab.parentNode.scrollIntoView();
     }
   });
+  if (!goToEntry(name) && name === 'skills') {
+    document.getElementById(name).scrollIntoView();
+  }
 }
 
 tabs.forEach(function (tab, index) {
   tab.addEventListener('click', function () {
     showTab(tab);
-    /* replaceState changes the address without moving the page. */
-    history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+    setAddress(tab.getAttribute('aria-controls'), 'replace');
   });
 
   tab.addEventListener('keydown', function (event) {
@@ -173,3 +201,44 @@ if (tabs.length) {
   showTabFromAddress();
   window.addEventListener('hashchange', showTabFromAddress);
 }
+
+/* ------------------------------------------------------------
+   Skills on the home page
+
+   Pressing a skill lists the projects, publications and open-source
+   entries that used it; pressing it again closes the list. A button in
+   the list opens the right tab and goes to the entry, and the browser's
+   back button returns to the skills.
+   ------------------------------------------------------------ */
+
+var skillButtons = Array.prototype.slice.call(document.querySelectorAll('.skill'));
+var skillHint = document.querySelector('.skill-hint');
+
+skillButtons.forEach(function (button) {
+  button.addEventListener('click', function () {
+    var open = button.getAttribute('aria-pressed') !== 'true';
+    skillButtons.forEach(function (other) {
+      var isOpen = open && other === button;
+      other.setAttribute('aria-pressed', String(isOpen));
+      document.getElementById(other.getAttribute('aria-controls')).hidden = !isOpen;
+    });
+    skillHint.hidden = open;
+    if (open) {
+      document.querySelector('.skill-results').scrollIntoView({ block: 'nearest' });
+    }
+  });
+});
+
+document.querySelectorAll('.jump').forEach(function (link) {
+  link.addEventListener('click', function (event) {
+    /* Leave "open in a new tab" to the browser. */
+    if (event.metaKey || event.ctrlKey || event.shiftKey) {
+      return;
+    }
+    event.preventDefault();
+    var name = link.getAttribute('href').slice(1);
+    setAddress('skills', 'replace');
+    setAddress(name, 'push');
+    goToEntry(name);
+  });
+});

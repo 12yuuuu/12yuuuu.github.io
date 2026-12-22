@@ -1,0 +1,18 @@
+# Skills, shown under Service. Each skill is a button; pressing it lists
+# the entries that carry its name in their own "skills" list, in
+# data/projects.yaml, data/publications.yaml and data/opensource.yaml.
+#
+# To add a skill: write its name here, then add the same name to the
+# entries it applies to. A skill without entries is left out of the page,
+# and the build warns about a name in an entry that is missing here.
+- group: Languages
+  items: [SystemVerilog / Verilog, UVM / SVA, C++, Python, Tcl, SKILL]
+
+- group: Hardware
+  items: [RTL design, Design verification, FPGA, Logic synthesis, "Place & route, signoff", AXI4, Clock domain crossing, Computer arithmetic, Compute-in-memory, Hardware security, EDA software]
+
+- group: Tools
+  items: [Quartus Prime, Questa / ModelSim, Xcelium, Verilator, VCS, Design Compiler, Innovus, Virtuoso, Calibre, Yosys, OpenROAD / LibreLane, VTR / VPR, PyTorch, Qt]
+
+- group: Machine learning
+  items: [Quantization, Uncertainty & reliability, Computer vision, Pose estimation, Medical imaging]

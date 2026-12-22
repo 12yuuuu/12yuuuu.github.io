@@ -2,8 +2,14 @@
 # owner's own records (her experience bank, reports and repositories).
 # Work still in progress says so in its meta line and reports only what
 # has been measured. Set "hidden: true" to keep an entry out of the page.
+#
+# id: the entry's address (index.html#iris). short and skills: the button
+# and the skills it is listed under in the Skills section (data/skills.yaml).
 
 - title: "IRIS: Secure SRAM Compute-in-Memory Accelerator"
+  id: iris
+  short: "IRIS"
+  skills: [SystemVerilog / Verilog, Python, Tcl, SKILL, RTL design, Design verification, Logic synthesis, "Place & route, signoff", Compute-in-memory, Hardware security, Questa / ModelSim, Design Compiler, Innovus, Virtuoso, Calibre]
   meta: "ECE1388, Prof. Roman Genov · team of five · 65 nm, layout and simulation · Fall 2026"
   links:
     - { label: code, url: "https://github.com/hans01c/IRIS" }
@@ -15,6 +21,9 @@
     <p>A compute-in-memory chip that rebuilds its key from an SRAM PUF, decrypts its weights with Ascon-AEAD128 and refuses to compute if the authentication tag fails. I designed the compute unit, the memory interface and the Ascon decryption RTL, and took the chip core and pad ring through synthesis, place and route, and signoff. Setup and hold pass at 200 MHz in three corners, the core is DRC clean, full-chip LVS is correct, and the Ascon core matches all 1,089 official test vectors.</p>
 
 - title: "MX Precision Lab: Error-Budgeted MXFP4 Accumulator Generator"
+  id: mx-precision-lab
+  short: "MX Precision Lab"
+  skills: [SystemVerilog / Verilog, C++, Python, RTL design, Design verification, Logic synthesis, "Place & route, signoff", Computer arithmetic, Yosys, OpenROAD / LibreLane, Quantization]
   meta: "ISSCC 2027 Code-a-Chip · GF180MCU 180 nm · Fall 2026"
   links:
     - { label: code, url: "https://github.com/sscs-ose/sscs-ose-code-a-chip.github.io/tree/main/ISSCC27/submitted_notebooks/mx_precision_lab" }
@@ -25,6 +34,9 @@
     <p>A generator that takes a linear layer and an accumulation-error budget and picks the smallest GF180 dot-product core that meets it; across 14 workloads a fixed F4 accumulator misses the budget in 29 of 84 workload × budget cells and over-provisions in 32. The pipelined SystemVerilog accumulator was verified over all 129,038 RNE cases with 0 mismatches, and a C++17 cycle-accurate model matched the RTL over 64 configurations. Seven candidates were placed and routed in Yosys and LibreLane/OpenROAD with 0 DRC/LVS errors; the F2 core cut cell area 14.2% against F24.</p>
 
 - title: "AXI4 CDC Bridge and UVM Verification"
+  id: axi-cdc-uvm
+  short: "AXI4 CDC Bridge and UVM"
+  skills: [SystemVerilog / Verilog, UVM / SVA, Python, Tcl, RTL design, Design verification, FPGA, AXI4, Clock domain crossing, Quartus Prime, Questa / ModelSim, Xcelium, Verilator, Yosys]
   meta: "SystemVerilog, UVM, SVA · Xcelium, Quartus, Verilator, Questa · Fall 2026"
   links:
     - { label: code, url: "https://github.com/12yuuuu/axi-cdc-uvm" }
@@ -35,6 +47,9 @@
     <p>A block-RAM asynchronous FIFO for FPGAs: on Arria 10 a 74-bit × 16 FIFO used 22 instead of 501 ALMs and its Fmax rose from 396 to 605 MHz. A UVM environment with 85 SVA checks and functional coverage passed 269/269 Xcelium runs, covered 146/146 bins and caught 5/5 injected faults. The Arria 10 post-fit netlist matched the RTL in 11/11 tests with CDC timing met in 4 corners.</p>
 
 - title: "One DSP Is Enough: 3×3 Convolution Engine on FPGA"
+  id: one-dsp-is-enough
+  short: "One DSP Is Enough"
+  skills: [SystemVerilog / Verilog, RTL design, FPGA, Quartus Prime, Questa / ModelSim]
   meta: "ECE1756, Prof. Vaughn Betz · SystemVerilog · Intel Agilex 7 · Fall 2026"
   links:
     - { label: code, url: "https://github.com/12yuuuu/3x3-conv-fpga" }
@@ -45,6 +60,9 @@
     <p>A streaming 3×3 convolution engine (1 pixel per cycle, M20K line buffers, back-pressure) iterated through 11 versions from 12.5 to a projected 72.9 TOPS full-device. The filter’s symmetry puts every multiplication into one DSP block, so 4,510 copies fit at the 958.77 MHz DSP limit. At an estimated 546 GOPS/W that is 126× the throughput and 208× the efficiency of the course-provided RTX 3070 baseline, if memory can feed every copy.</p>
 
 - title: "PriceMap: FPGA RAM Mapper and Memory Architecture Exploration"
+  id: pricemap
+  short: "PriceMap"
+  skills: [C++, FPGA, EDA software]
   meta: "ECE1756, Prof. Vaughn Betz · C++17 · Fall 2026"
   links:
     - { label: code, url: "https://github.com/12yuuuu/fpga-ram-mapping" }
@@ -55,6 +73,9 @@
     <p>A mapper that places the 15,249 logical RAMs of 69 benchmark circuits onto LUTRAM and block RAMs by pricing each resource, repairing the plan and proving a lower bound. Geometric-mean area is 25.4% below a per-RAM greedy baseline in 0.92 s of CPU time, and an integer-programming check found all 69 mappings optimal among the tool’s options. The proposed LUTRAM + 4 kbit + 32 kbit architecture is 4.8% smaller than the Stratix-IV-like baseline.</p>
 
 - title: "Mixed-Wire Routing: FPGA Routing Architecture Study with VPR"
+  id: mixed-wire-routing
+  short: "Mixed-Wire Routing"
+  skills: [Python, FPGA, VTR / VPR]
   meta: "ECE1756, Prof. Vaughn Betz · VTR/VPR, Python · Fall 2026"
   links:
     - { label: code, url: "https://github.com/12yuuuu/mixed-wire-fpga-routing" }
@@ -65,6 +86,9 @@
     <p>Wire length, connection-block flexibility and logic-block crossbars compared in VPR over 8 MCNC circuits and 5 seeds. The best of 31 candidate architectures mixes narrow length-2, narrow length-4 and upper-metal length-4 wires: area–delay product falls 4.2%, with 5.8% less critical-path delay for 1.6% more tile area. It is better than the baseline on all 8 circuits, though not yet statistically significant once the choice among 31 candidates is corrected for.</p>
 
 - title: "Pipeline or Share? Exponential Unit on FPGA"
+  id: pipeline-or-share
+  short: "Pipeline or Share?"
+  skills: [SystemVerilog / Verilog, Python, RTL design, FPGA, Computer arithmetic, Quartus Prime, Questa / ModelSim]
   meta: "ECE1756, Prof. Vaughn Betz · SystemVerilog · Intel Agilex 7 · Fall 2026"
   links:
     - { label: code, url: "https://github.com/12yuuuu/pipeline-or-share" }
@@ -75,6 +99,9 @@
     <p>A pipelined and a shared-hardware version of a fixed-point exponential unit (fifth-order polynomial, Horner form). Pipelining to 18 stages raised Fmax from 64.46 to 853.97 MHz, the DSP block limit, and halved the DSP blocks per copy, for a projected 26.5× the baseline’s device throughput. The one-multiplier version reaches 5.1×, and the unpipelined baseline still does the most work per joule.</p>
 
 - title: "LBP Accelerator and 32-bit RISC-V CPU"
+  id: lbp-accelerator
+  short: "LBP Accelerator and RISC-V CPU"
+  skills: [SystemVerilog / Verilog, RTL design, Design verification, Logic synthesis, Questa / ModelSim, VCS, Design Compiler]
   url: projects/lbp-accelerator.html
   meta: "Introduction to VLSI CAD, NCKU · TSMC 16 nm · Spring 2024"
   links:
@@ -87,6 +114,9 @@
     <p>A Verilog accelerator for Local Binary Pattern feature extraction, with SRAM access reduced by sequential register accumulation: DC synthesis on 16 nm at 500 MHz (0.34 ns slack, 9,791 µm²), VCS gate-level simulation passed, 82.4% Superlint coverage. A single-cycle 32-bit RISC-V CPU with a custom ALU, branch logic and load filter, verified in ModelSim.</p>
 
 - title: "LogicMin: Boolean Logic Minimization and Verification"
+  id: logicmin
+  short: "LogicMin"
+  skills: [C++, EDA software]
   meta: "C++17 · exact Quine–McCluskey with branch-and-bound covering · NCKU · Spring 2023"
   links:
     - { label: code, url: "https://github.com/12yuuuu/logicmin-cpp" }
@@ -97,6 +127,9 @@
     <p>An exact two-level minimizer for single-output functions with don’t-cares: Quine–McCluskey prime implicants, then an exact branch-and-bound cover. Every output is re-checked against the specification and minimality is cross-checked against a brute-force reference; 31 tests (about 103,000 checks) run in CI on Linux and macOS. Rebuilt from a NCKU logic-design assignment.</p>
 
 - title: "Big Two Card Game"
+  id: big-two
+  short: "Big Two Card Game"
+  skills: [C++, Qt]
   meta: "C++ / Qt 5 · NCKU · Spring 2023"
   links:
     - { label: code, url: "https://github.com/12yuuuu/big-two-cpp" }
@@ -107,6 +140,9 @@
     <p>A Big Two card game with a hand-written rules engine for six hand types (including A2345, 23456 and illegal straights), comparison and bomb rules, 2–4 player turns, a hint that finds the smallest hand beating the last one, and multi-round scoring to 50. Built on Qt Graphics View without a game framework.</p>
 
 - title: "Doodle Jump"
+  id: doodle-jump
+  short: "Doodle Jump"
+  skills: [C++, Qt]
   meta: "C++17 / Qt 5 · NCKU · Spring 2023"
   links:
     - { label: code, url: "https://github.com/12yuuuu/doodle-jump-cpp" }

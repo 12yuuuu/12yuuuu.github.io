@@ -35,6 +35,7 @@
   --color-rule:      light-dark(#eaecef, #26324a);   /* heading underline, hr */
   --color-border:    light-dark(#cccccc, #3a475c);   /* table and code borders */
   --color-row-hover: light-dark(rgba(0, 0, 0, 0.02), rgba(255, 255, 255, 0.04));
+  --color-lit:       light-dark(#e6eefa, #1d2c47);   /* entry just jumped to */
   --color-shadow:    light-dark(rgba(0, 0, 0, 0.10), rgba(0, 0, 0, 0.55));
   --color-surface:   light-dark(#ffffff, #161f2e);   /* boxes in figures */
   --color-soft:      light-dark(#9fb3cc, #4a6a99);   /* de-emphasised figure marks */
@@ -461,6 +462,97 @@ sup { top: -0.5em; }
   .js .tab-list { display: none; }
   .js .tab-heading,
   .js .tab-panel { display: block; }
+}
+
+/* ============================================================
+   SKILLS
+   Rows of small buttons, a group name on the left. The pressed skill
+   is filled; its result below lists the entries as jump buttons. An
+   entry reached from there is lit for a moment (.is-target).
+   ============================================================ */
+.skill-row {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 0 1em;
+  align-items: baseline;
+  margin: 0 0 0.7em;
+  font-size: 0.9em;
+}
+
+.skill-group {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.skill-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+}
+
+.skill,
+.jump {
+  display: inline-block;
+  padding: 0.25em 0.65em;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font: inherit;
+  line-height: 1.4;
+  color: var(--color-text);
+  background: none;
+  cursor: pointer;
+}
+
+.skill:hover,
+.jump:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.skill[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+.jump { color: var(--color-accent); }
+
+.jump::after { content: " \2192"; }
+
+.skill-results {
+  margin: 1.2em 0 2em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--color-rule);
+}
+
+.skill-hint {
+  margin: 0;
+  font-size: 0.9em;
+  color: var(--color-quiet);
+}
+
+.skill-result-title {
+  margin: 0 0 0.6em;
+  font-family: var(--font-display);
+  font-size: 1.2em;
+  color: var(--color-heading);
+}
+
+html:not(.js) .skill-results { display: none; }
+
+.publication-with-teaser,
+.publication-bullets li { scroll-margin-top: 2rem; }
+
+.publication-with-teaser.is-target,
+.publication-bullets .is-target {
+  border-radius: 8px;
+  background-color: var(--color-lit);
+  box-shadow: 0 0 0 0.4em var(--color-lit);
 }
 
 /* ============================================================
@@ -966,6 +1058,8 @@ sup { top: -0.5em; }
     text-align: left;
     font-size: 0.9em;
   }
+
+  .skill-row { grid-template-columns: 1fr; gap: 0.35em 0; margin-bottom: 1em; }
 
   .facts { grid-template-columns: 1fr; gap: 0.1em 0; }
 

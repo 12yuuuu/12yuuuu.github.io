@@ -54,7 +54,7 @@
           <h2 class="tab-heading">Publications</h2>
           <ul class="publication-bullets">
 {{- range hugo.Data.publications }}{{ if not .hidden }}
-            <li>
+            <li{{ with .id }} id="{{ . }}"{{ end }}>
               <strong class="bullet-title">{{ .title }}</strong><br>
               <span class="authors">{{ range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ if eq $a $me }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</span>
               <br><em class="venue">{{ .meta | safeHTML }}</em>
@@ -99,4 +99,8 @@
         <li><strong>{{ .role }}:</strong> {{ .text | safeHTML }}</li>
 {{- end }}
       </ul>
+
+      <!-- SKILLS: data/skills.yaml and the "skills" list of each entry -->
+      <h2 id="skills">Skills</h2>
+{{ partial "skills.html" . }}
 {{ end }}

@@ -1,0 +1,51 @@
+{{- /* Skills: one row of buttons per group, then one result per skill with
+       a button for every project, publication and open-source entry that
+       names it. js/main.js shows the result of the pressed skill and
+       jumps to the entry. The names come from data/skills.yaml. */}}
+{{- $kinds := slice
+      (dict "name" "Projects" "entries" hugo.Data.projects)
+      (dict "name" "Publications" "entries" hugo.Data.publications)
+      (dict "name" "Open Source" "entries" hugo.Data.opensource) }}
+{{- $known := slice }}
+{{- range hugo.Data.skills }}{{ $known = $known | append .items }}{{ end }}
+{{- /* Collect the entries of every skill. */}}
+{{- $found := newScratch }}
+{{- range $kinds }}{{ $kind := .name }}
+{{- range .entries }}{{ if not .hidden }}{{ $entry := . }}
+{{- range .skills }}
+{{- if not (in $known .) }}{{ warnf "data/skills.yaml has no skill %q (used by %s)" . $entry.id }}{{ end }}
+{{- $found.Add (printf "%s|%s" . $kind) (slice $entry) }}
+{{- $found.Set . true }}
+{{- end }}
+{{- end }}{{ end }}
+{{- end }}
+      <div class="skills">
+{{- range hugo.Data.skills }}
+        <div class="skill-row">
+          <h3 class="skill-group">{{ .group }}</h3>
+          <div class="skill-buttons">
+{{- range .items }}{{ if $found.Get . }}
+            <button class="skill" type="button" aria-pressed="false" aria-controls="skill-{{ anchorize . }}">{{ . }}</button>
+{{- end }}{{ end }}
+          </div>
+        </div>
+{{- end }}
+      </div>
+      <div class="skill-results" aria-live="polite">
+        <p class="skill-hint">Select a skill to see where I used it.</p>
+{{- range hugo.Data.skills }}{{ range .items }}{{ if $found.Get . }}{{ $skill := . }}
+        <div class="skill-result" id="skill-{{ anchorize . }}" hidden>
+          <p class="skill-result-title">{{ . }}</p>
+{{- range $kinds }}{{ $kind := .name }}{{ with $found.Get (printf "%s|%s" $skill $kind) }}
+          <div class="skill-row">
+            <span class="skill-group">{{ $kind }}</span>
+            <span class="skill-buttons">
+{{- range . }}
+              <a class="jump" href="#{{ .id }}">{{ .short }}</a>
+{{- end }}
+            </span>
+          </div>
+{{- end }}{{ end }}
+        </div>
+{{- end }}{{ end }}{{ end }}
+      </div>

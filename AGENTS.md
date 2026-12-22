@@ -59,6 +59,14 @@ Experience are timelines (`layouts/partials/timeline.html`): date, a line
 with one dot per row, then role and organisation; a filled dot means
 current.
 
+Skills, under Service (owner's request, 22 December 2026): rows of buttons
+from `data/skills.yaml`. Pressing one lists the projects, publications and
+open-source entries that name it in their own `skills` list, as buttons
+that open the right tab and go to the entry (`#iris` and so on); Back
+returns to Skills. Tag an entry with a skill only when its repository,
+report or the owner's records show it, and ask her before tagging a paper
+with a tool or language.
+
 Publications are a bullet list with no figures and no links until a paper
 has a public link; the owner asked for this on 18 November 2026. The four
 paper detail pages and the CMOS-inverter page in `content/projects/` are
