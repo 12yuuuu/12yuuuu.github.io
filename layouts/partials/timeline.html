@@ -1,0 +1,13 @@
+{{- /* A timeline from a list in data/cv.yaml: the date on the left, a line
+       with one dot per row, then the role and the organisation. */}}
+      <ol class="timeline">
+{{- range . }}
+        <li class="timeline-item{{ if .current }} is-current{{ end }}">
+          <span class="timeline-date">{{ .date }}</span>
+          <div class="timeline-body">
+            <span class="timeline-role">{{ .role }}</span>
+            <span class="timeline-org">{{ .org }}</span>
+          </div>
+        </li>
+{{- end }}
+      </ol>

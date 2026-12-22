@@ -115,3 +115,61 @@ window.addEventListener('pageshow', function (event) {
   }
   updateThemeButton();
 });
+
+/* ------------------------------------------------------------
+   Tabs on the home page
+
+   Projects, Publications and Open Source share one place. Pressing a
+   tab shows its panel and hides the other two; the rest of the page
+   stays where it is. The address gets the panel's name
+   (index.html#publications), so a link can open a given tab.
+   ------------------------------------------------------------ */
+
+var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+
+function showTab(tab) {
+  tabs.forEach(function (other) {
+    var isOpen = other === tab;
+    var panel = document.getElementById(other.getAttribute('aria-controls'));
+    other.setAttribute('aria-selected', String(isOpen));
+    /* Only the open tab is reached with the Tab key; the arrow keys
+       move between the three. */
+    other.tabIndex = isOpen ? 0 : -1;
+    panel.classList.toggle('is-active', isOpen);
+  });
+}
+
+/* Open the tab named in the address, if there is one. */
+function showTabFromAddress() {
+  var name = window.location.hash.slice(1);
+  tabs.forEach(function (tab) {
+    if (tab.getAttribute('aria-controls') === name) {
+      showTab(tab);
+      tab.parentNode.scrollIntoView();
+    }
+  });
+}
+
+tabs.forEach(function (tab, index) {
+  tab.addEventListener('click', function () {
+    showTab(tab);
+    /* replaceState changes the address without moving the page. */
+    history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+  });
+
+  tab.addEventListener('keydown', function (event) {
+    var step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) {
+      return;
+    }
+    event.preventDefault();
+    var next = tabs[(index + step + tabs.length) % tabs.length];
+    next.focus();
+    next.click();
+  });
+});
+
+if (tabs.length) {
+  showTabFromAddress();
+  window.addEventListener('hashchange', showTabFromAddress);
+}

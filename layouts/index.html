@@ -28,49 +28,60 @@
         </ul>
       </div>
 
-      <!-- PUBLICATIONS: data/publications.yaml, as a bullet list -->
-      <h2 id="publications">Publications</h2>
-      <ul class="publication-bullets">
-{{- range hugo.Data.publications }}{{ if not .hidden }}
-        <li>
-          <strong class="bullet-title">{{ .title }}</strong><br>
-          <span class="authors">{{ range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ if eq $a $me }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</span>
-          <br><em class="venue">{{ .meta | safeHTML }}</em>
-          <br><span class="bullet-summary">{{ .summary }}</span>
-        </li>
-{{- end }}{{ end }}
-      </ul>
+      <!-- TABS: Projects, Publications and Open Source share one place on
+           the page. js/main.js shows the panel of the tab that was
+           pressed. Without JavaScript the row of tabs is hidden and the
+           three panels follow one another under their own headings. -->
+      <div class="tabs">
+        <div class="tab-list" role="tablist" aria-label="Projects, publications and open source">
+          <button class="tab" type="button" role="tab" id="tab-projects" aria-controls="projects" aria-selected="true">Projects</button>
+          <button class="tab" type="button" role="tab" id="tab-publications" aria-controls="publications" aria-selected="false" tabindex="-1">Publications</button>
+          <button class="tab" type="button" role="tab" id="tab-open-source" aria-controls="open-source" aria-selected="false" tabindex="-1">Open Source</button>
+        </div>
 
-      <!-- PROJECTS: data/projects.yaml -->
-      <h2 id="projects">Projects</h2>
-      <div class="publication-list">
+        <!-- PROJECTS: data/projects.yaml -->
+        <section class="tab-panel is-active" id="projects" role="tabpanel" aria-labelledby="tab-projects">
+          <h2 class="tab-heading">Projects</h2>
+          <div class="publication-list">
 {{- range hugo.Data.projects }}{{ if not .hidden }}
 {{ partial "entry.html" (dict "e" . "me" $me) }}
 {{- end }}{{ end }}
-      </div>
+          </div>
+        </section>
 
-      <!-- OPEN SOURCE: data/opensource.yaml -->
-      <h2 id="open-source">Open Source</h2>
-      <div class="publication-list">
+        <!-- PUBLICATIONS: data/publications.yaml, as a bullet list -->
+        <section class="tab-panel" id="publications" role="tabpanel" aria-labelledby="tab-publications">
+          <h2 class="tab-heading">Publications</h2>
+          <ul class="publication-bullets">
+{{- range hugo.Data.publications }}{{ if not .hidden }}
+            <li>
+              <strong class="bullet-title">{{ .title }}</strong><br>
+              <span class="authors">{{ range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ if eq $a $me }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</span>
+              <br><em class="venue">{{ .meta | safeHTML }}</em>
+              <br><span class="bullet-summary">{{ .summary }}</span>
+            </li>
+{{- end }}{{ end }}
+          </ul>
+        </section>
+
+        <!-- OPEN SOURCE: data/opensource.yaml -->
+        <section class="tab-panel" id="open-source" role="tabpanel" aria-labelledby="tab-open-source">
+          <h2 class="tab-heading">Open Source</h2>
+          <div class="publication-list">
 {{- range hugo.Data.opensource }}{{ if not .hidden }}
 {{ partial "entry.html" (dict "e" . "me" $me) }}
 {{- end }}{{ end }}
+          </div>
+        </section>
       </div>
 
-      <!-- EDUCATION, EXPERIENCE, HONORS: data/cv.yaml -->
+      <!-- EDUCATION, EXPERIENCE, HONORS: data/cv.yaml. The first two are
+           timelines (layouts/partials/timeline.html). -->
       <h2 id="education">Education</h2>
-      <ul>
-{{- range hugo.Data.cv.education }}
-        <li><strong>{{ .date }}:</strong> {{ .role }}, {{ .org }}</li>
-{{- end }}
-      </ul>
+{{ partial "timeline.html" hugo.Data.cv.education }}
 
       <h2 id="experience">Experience</h2>
-      <ul>
-{{- range hugo.Data.cv.experience }}
-        <li><strong>{{ .date }}:</strong> {{ .role }}, {{ .org }}</li>
-{{- end }}
-      </ul>
+{{ partial "timeline.html" hugo.Data.cv.experience }}
 
 {{- with hugo.Data.cv.honors }}
       <h2 id="honors">Honors</h2>

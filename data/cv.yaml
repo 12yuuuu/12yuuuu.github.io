@@ -1,6 +1,7 @@
-# Courses, education, honors and experience, as on the owner's CV. Each
-# row is shown as "date: role, organisation" in a bullet list; honors may
-# contain HTML (a link).
+# Courses, education, honors and experience, as on the owner's CV.
+# Education and experience are shown as timelines, newest start first;
+# "current: true" fills the dot of what is still going on. Honors are a
+# bullet list and may contain HTML (a link).
 
 courses:
   - term: "2026 Fall"
@@ -13,6 +14,7 @@ courses:
 
 education:
   - date: "2026 – 2028"
+    current: true
     role: "MEng, Electrical & Computer Engineering"
     org: "University of Toronto"
   - date: "2022 – 2026"
@@ -24,15 +26,15 @@ honors:
   - "NCKU EE Alumni Scholarship, five semesters (2022 Spring, 2023 Fall, 2024 Spring, 2024 Fall, 2025 Fall)"
 
 experience:
-  - date: "2026"
+  - date: "May – Jul 2026"
     role: "Research Assistant"
     org: "Research Center for Information Technology Innovation, Academia Sinica"
-  - date: "2026"
+  - date: "Jan – Jun 2026"
     role: "Manufacturing Process Improvement Intern"
     org: "ASML"
-  - date: "2025"
+  - date: "Jul – Aug 2025"
     role: "Process Integration Development Intern"
     org: "TSMC"
-  - date: "2025 – 2026"
+  - date: "Jan 2025 – Jun 2026"
     role: "Research Assistant"
     org: "NCKU AI System Lab"

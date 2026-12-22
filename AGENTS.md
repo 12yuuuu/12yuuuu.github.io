@@ -45,11 +45,19 @@ with a thin underline; project and open-source rows
 entry has a figure, then title, an italic context line, "/"-separated
 links and a description of at most three sentences at 0.9em; plain bullet
 lists for Publications (title, authors with the owner in bold, status
-line, one-sentence summary), Education, Experience, Honors and Service;
+line, one-sentence summary), Honors and Service;
 a centred footer under a rule. Below 768px the header stacks with the
 portrait first and the rows stack. Only the colours, the fonts and the
 light/dark switch are this site's own; do not reintroduce section
-numbers, bands, a navigation bar, the timeline or scroll animations.
+numbers, bands, a navigation bar or scroll animations.
+
+At the owner's request (22 December 2026), Projects, Publications and Open
+Source are three tabs in one row styled like an `h2`; only the panel below
+changes, and `#projects`, `#publications` and `#open-source` in the address
+open that tab. Without JavaScript all three show in turn. Education and
+Experience are timelines (`layouts/partials/timeline.html`): date, a line
+with one dot per row, then role and organisation; a filled dot means
+current.
 
 Publications are a bullet list with no figures and no links until a paper
 has a public link; the owner asked for this on 18 November 2026. The four

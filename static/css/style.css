@@ -408,6 +408,135 @@ sup { top: -0.5em; }
 .publication-bullets .bullet-summary { color: var(--color-quiet); }
 
 /* ============================================================
+   TABS
+   Projects, Publications and Open Source in one row that looks like an
+   h2: the same font, size and thin rule. The open tab is in the heading
+   colour with a thicker line on the rule. The .js class on <html> comes
+   from the script in the <head>, so without JavaScript the tab row is
+   hidden and every panel shows with its own h2.
+   ============================================================ */
+.tab-list { display: none; }
+
+.js .tab-list {
+  display: flex;
+  gap: 1.4em;
+  margin: 1rem 0 0.6rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.tab {
+  margin: 0 0 -1px;                       /* sits on the rule below */
+  padding: 0 0 0.2em;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--color-faint);
+  background: none;
+  cursor: pointer;
+}
+
+.tab:hover { color: var(--color-heading); }
+
+.tab[aria-selected="true"] {
+  color: var(--color-heading);
+  border-bottom-color: var(--color-heading);
+}
+
+.js .tab-heading,
+.js .tab-panel { display: none; }
+
+.js .tab-panel.is-active { display: block; }
+
+/* A link such as index.html#publications stops with the tabs in view. */
+.js .tab-panel { scroll-margin-top: 5rem; }
+
+.tab-panel > ul { padding-left: 0; }
+
+/* On paper every panel is printed under its own heading. */
+@media print {
+  .js .tab-list { display: none; }
+  .js .tab-heading,
+  .js .tab-panel { display: block; }
+}
+
+/* ============================================================
+   TIMELINE
+   Experience and education. Each row is a grid: date, line, text. The
+   line is drawn by ::before of each row and the dot by ::after; the
+   first row starts its line at the dot and the last row ends it there.
+   ============================================================ */
+.timeline {
+  --dot-top: 6px;                         /* centres the dot on the first text line */
+  --dot-size: 10px;                       /* even sizes keep the dot round and sharp */
+  margin: 1rem 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 10.5em 1fr;
+  column-gap: 2.5em;
+  padding-bottom: 1.1em;
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-item::before,
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  left: calc(10.5em + 1.25em);            /* middle of the column gap */
+  transform: translateX(-50%);
+}
+
+.timeline-item::before {
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-rule);
+}
+
+.timeline-item:first-child::before { top: calc(var(--dot-top) + var(--dot-size) / 2); }
+
+.timeline-item:last-child::before {
+  bottom: auto;
+  height: calc(var(--dot-top) + var(--dot-size) / 2);
+}
+
+.timeline-item::after {
+  top: var(--dot-top);
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border: 2px solid var(--color-heading);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.timeline-item.is-current::after { background: var(--color-heading); }
+
+.timeline-date {
+  text-align: right;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-role,
+.timeline-org { display: block; }
+
+.timeline-role { font-weight: 700; }
+
+.timeline-org {
+  font-size: 0.9em;
+  color: var(--color-quiet);
+}
+
+/* ============================================================
    DETAIL PAGES (content/projects/*.html)
    The same column and type as the home page; the facts list sits
    after the text instead of in a side column.
@@ -814,6 +943,28 @@ sup { top: -0.5em; }
   .publication-teaser {
     flex: 0 0 100%;
     margin-bottom: 0;
+  }
+
+  /* Three tabs have to fit a phone; smaller text needs a darker grey. */
+  .js .tab-list { gap: 0.9em; }
+
+  .tab {
+    font-size: min(1.2rem, 5vw);
+    color: var(--color-quiet);
+  }
+
+  /* The line moves to the left edge and the date goes above the text. */
+  .timeline-item {
+    grid-template-columns: 1fr;
+    padding-left: 1.6em;
+  }
+
+  .timeline-item::before,
+  .timeline-item::after { left: 6px; }
+
+  .timeline-date {
+    text-align: left;
+    font-size: 0.9em;
   }
 
   .facts { grid-template-columns: 1fr; gap: 0.1em 0; }

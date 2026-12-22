@@ -16,10 +16,16 @@
   text: >-
     <p>Codegen silently switched packages with proc-scoped channels to version 1.5 even when the user asked for 1.0 or 2.0. It now returns an explicit error instead, with 7 regression tests.</p>
 
-- title: "Project-MONAI: checkpoints that stopped loading under weights_only=True"
-  meta: 'Project-MONAI issue <a href="https://github.com/Project-MONAI/MONAI/issues/9025">#9025</a> · MONAI PR <a href="https://github.com/Project-MONAI/MONAI/pull/9143">#9143</a> and model-zoo PR <a href="https://github.com/Project-MONAI/model-zoo/pull/791">#791</a>, both merged · Python · Oct 2026'
+- title: "MONAI Model Zoo: make DiNTS bundles load with the safe PyTorch loader"
+  meta: 'Project-MONAI/model-zoo PR <a href="https://github.com/Project-MONAI/model-zoo/pull/791">#791</a>, merged 14 Oct 2026 · Python'
   links:
-    - { label: "MONAI pull request", url: "https://github.com/Project-MONAI/MONAI/pull/9143" }
-    - { label: "model-zoo pull request", url: "https://github.com/Project-MONAI/model-zoo/pull/791" }
+    - { label: pull request, url: "https://github.com/Project-MONAI/model-zoo/pull/791" }
   text: >-
-    <p>Two DiNTS segmentation bundles stored their architecture-search results as NumPy arrays, which PyTorch 2.6’s safe loader refuses. MONAI’s topology decoding now accepts both tensors and lists, and the bundles save tensors, so the models load again under <code>torch.load(weights_only=True)</code>.</p>
+    <p>Two DiNTS segmentation bundles (pancreas CT and multi-organ) stored their architecture-search results as NumPy arrays, which PyTorch 2.6’s safe loader refuses. The bundles now ship and save tensors, so they load again under <code>torch.load(weights_only=True)</code>.</p>
+
+- title: "MONAI: accept tensors and lists as DiNTS architecture codes"
+  meta: 'Project-MONAI/MONAI issue <a href="https://github.com/Project-MONAI/MONAI/issues/9025">#9025</a> · PR <a href="https://github.com/Project-MONAI/MONAI/pull/9143">#9143</a>, merged 12 Oct 2026 · Python'
+  links:
+    - { label: pull request, url: "https://github.com/Project-MONAI/MONAI/pull/9143" }
+  text: >-
+    <p>The topology decoder took only NumPy arrays, so a search code saved as a tensor raised a TypeError. It now accepts arrays, tensors and nested lists with the same result, which the bundle fix above needs; tests cover all three types and a <code>weights_only=True</code> round trip.</p>
