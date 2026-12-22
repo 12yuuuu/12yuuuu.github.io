@@ -39,7 +39,7 @@ clarity, not cleverness.
 The layout is a plain academic home page, written by hand in
 `static/css/style.css` without a framework: one 900px column; a header with the name "Ana Liu"
 (2.5em), one role line, the email and a "GitHub / LinkedIn" link row on
-the left and a 135px round portrait on the right; `h2` headings at 1.6rem
+the left and a 180px round portrait on the right; `h2` headings at 1.6rem
 with a thin underline; project and open-source rows
 (`.publication-with-teaser`) with a 180px thumbnail on the left when the
 entry has a figure, then title, an italic context line, "/"-separated
