@@ -17,7 +17,7 @@
 - title: "MX Precision Lab: Error-Budgeted MXFP4 Accumulator Generator"
   meta: "ISSCC 2027 Code-a-Chip · GF180MCU 180 nm · Fall 2026"
   links:
-    - { label: code, url: "https://github.com/12yuuuu/mxfp4_accumulator" }
+    - { label: code, url: "https://github.com/sscs-ose/sscs-ose-code-a-chip.github.io/tree/main/ISSCC27/submitted_notebooks/mx_precision_lab" }
     - { label: "submission (PR #215, merged)", url: "https://github.com/sscs-ose/sscs-ose-code-a-chip.github.io/pull/215" }
   figure:
     src: assets/projects/mxfp4-core.png
@@ -35,29 +35,45 @@
   text: >-
     <p>A block-RAM asynchronous FIFO for FPGAs: on Arria 10 a 74-bit × 16 FIFO used 22 instead of 501 ALMs and its Fmax rose from 396 to 605 MHz. A UVM environment with 85 SVA checks and functional coverage passed 269/269 Xcelium runs, covered 146/146 bins and caught 5/5 injected faults. The Arria 10 post-fit netlist matched the RTL in 11/11 tests with CDC timing met in 4 corners.</p>
 
-- title: "Image Convolution Engine and Pipelined Exponential Unit on FPGA"
-  meta: "ECE1756, Prof. Vaughn Betz · Intel Agilex 7 · Fall 2026"
+- title: "One DSP Is Enough: 3×3 Convolution Engine on FPGA"
+  meta: "ECE1756, Prof. Vaughn Betz · SystemVerilog · Intel Agilex 7 · Fall 2026"
+  links:
+    - { label: code, url: "https://github.com/12yuuuu/3x3-conv-fpga" }
   figure:
     src: assets/projects/conv-sobel.jpg
     alt: "Illustration of a 3×3 convolution: a Sobel Gx filter slides over the source pixels to produce each destination pixel."
   text: >-
-    <p>A streaming 3×3 convolution engine (1 pixel per cycle, M20K line buffers, back-pressure) iterated through 11 versions from 12.5 to a projected 72.9 TOPS full-device, with 4,510 copies at the 958.77 MHz DSP limit. At an estimated 546 GOPS/W that is 126× the throughput and 208× the efficiency of the course-provided RTX 3070 baseline. In the first assignment I pipelined a Horner exponential unit to 18 stages, raising Fmax from 64.46 to 853.97 MHz.</p>
+    <p>A streaming 3×3 convolution engine (1 pixel per cycle, M20K line buffers, back-pressure) iterated through 11 versions from 12.5 to a projected 72.9 TOPS full-device. The filter’s symmetry puts every multiplication into one DSP block, so 4,510 copies fit at the 958.77 MHz DSP limit. At an estimated 546 GOPS/W that is 126× the throughput and 208× the efficiency of the course-provided RTX 3070 baseline, if memory can feed every copy.</p>
 
-- title: "FPGA RAM Mapper and Memory Architecture Exploration"
+- title: "PriceMap: FPGA RAM Mapper and Memory Architecture Exploration"
   meta: "ECE1756, Prof. Vaughn Betz · C++17 · Fall 2026"
+  links:
+    - { label: code, url: "https://github.com/12yuuuu/fpga-ram-mapping" }
   figure:
     src: assets/projects/ram-mapping-area.png
     alt: "Geometric-mean chip area against block RAM size from 1k to 128k bits, without LUTRAM and with 50% LUTRAM; both curves are lowest near 8k, and the proposed architecture lies below them."
   text: >-
     <p>A mapper that places the 15,249 logical RAMs of 69 benchmark circuits onto LUTRAM and block RAMs by pricing each resource, repairing the plan and proving a lower bound. Geometric-mean area is 25.4% below a per-RAM greedy baseline in 0.92 s of CPU time, and an integer-programming check found all 69 mappings optimal among the tool’s options. The proposed LUTRAM + 4 kbit + 32 kbit architecture is 4.8% smaller than the Stratix-IV-like baseline.</p>
 
-- title: "FPGA Routing Architecture Study with VPR"
-  meta: "ECE1756, Prof. Vaughn Betz · VTR/VPR · Fall 2026"
+- title: "Mixed-Wire Routing: FPGA Routing Architecture Study with VPR"
+  meta: "ECE1756, Prof. Vaughn Betz · VTR/VPR, Python · Fall 2026"
+  links:
+    - { label: code, url: "https://github.com/12yuuuu/mixed-wire-fpga-routing" }
   figure:
     src: assets/projects/vpr-routing-candidates.png
     alt: "Scatter plot of 31 routing architectures: change in tile area against change in critical-path delay relative to the baseline, with the best architecture, R2, at the lower edge."
   text: >-
-    <p>Wire length, connection-block flexibility and logic-block crossbars compared in VPR over 8 MCNC circuits and 5 seeds. The best of 31 candidate architectures mixes narrow length-2, narrow length-4 and upper-metal length-4 wires: area–delay product falls 4.2% (95% interval 1.8–6.6%), with 5.8% less critical-path delay for 1.6% more tile area. It is better than the baseline on all 8 circuits.</p>
+    <p>Wire length, connection-block flexibility and logic-block crossbars compared in VPR over 8 MCNC circuits and 5 seeds. The best of 31 candidate architectures mixes narrow length-2, narrow length-4 and upper-metal length-4 wires: area–delay product falls 4.2%, with 5.8% less critical-path delay for 1.6% more tile area. It is better than the baseline on all 8 circuits, though not yet statistically significant once the choice among 31 candidates is corrected for.</p>
+
+- title: "Pipeline or Share? Exponential Unit on FPGA"
+  meta: "ECE1756, Prof. Vaughn Betz · SystemVerilog · Intel Agilex 7 · Fall 2026"
+  links:
+    - { label: code, url: "https://github.com/12yuuuu/pipeline-or-share" }
+  figure:
+    src: assets/projects/exp-versions.png
+    alt: "Bar chart of projected device throughput for every version of the exponential unit: 48 G outputs per second for the given baseline, up to 1,281 for the pipelined designs and 248 for the shared-hardware designs."
+  text: >-
+    <p>A pipelined and a shared-hardware version of a fixed-point exponential unit (fifth-order polynomial, Horner form). Pipelining to 18 stages raised Fmax from 64.46 to 853.97 MHz, the DSP block limit, and halved the DSP blocks per copy, for a projected 26.5× the baseline’s device throughput. The one-multiplier version reaches 5.1×, and the unpipelined baseline still does the most work per joule.</p>
 
 - title: "LBP Accelerator and 32-bit RISC-V CPU"
   url: projects/lbp-accelerator.html

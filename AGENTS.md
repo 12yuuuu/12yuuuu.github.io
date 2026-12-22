@@ -46,7 +46,7 @@ entry has a figure, then title, an italic context line, "/"-separated
 links and a description of at most three sentences at 0.9em; plain bullet
 lists for Publications (title, authors with the owner in bold, status
 line, one-sentence summary), Honors and Service;
-a centred footer under a rule. Below 768px the header stacks with the
+a centred footer under a rule with the name only (no links). Below 768px the header stacks with the
 portrait first and the rows stack. Only the colours, the fonts and the
 light/dark switch are this site's own; do not reintroduce section
 numbers, bands, a navigation bar or scroll animations.
@@ -129,10 +129,12 @@ Rules from the owner's experience bank:
   a GPU. The CPU and GPU baselines of the convolution engine were provided
   by the course. The PUF cell of the CIM chip is a teammate's; the owner
   ran Monte Carlo on it.
-* The ECE1756 Lab 3 RAM mapper (submitted 3 December 2026) and the Lab 4
-  routing study (submitted 19 December 2026) were added at the owner's
-  request on 21 December 2026. Say "optimal among the tool's options",
-  never "optimal". Full-device throughput in Lab 2 is a projection.
+* The four ECE1756 labs are one row each, linked to their own repositories
+  at the owner's request (22 December 2026): Lab 1 `pipeline-or-share`,
+  Lab 2 `3x3-conv-fpga`, Lab 3 `fpga-ram-mapping`, Lab 4
+  `mixed-wire-fpga-routing`. Say "optimal among the tool's options", never
+  "optimal". Full-device throughput is a projection. The Lab 4 gain is not
+  significant after correcting for 31 candidates; keep that sentence.
 * The liver-volumetry paper is "Manuscript in preparation" since December
   2026, not under review.
 * Only the honors listed in `data/cv.yaml`; there is no Dean's List. The
