@@ -212,7 +212,6 @@ if (tabs.length) {
    ------------------------------------------------------------ */
 
 var skillButtons = Array.prototype.slice.call(document.querySelectorAll('.skill'));
-var skillHint = document.querySelector('.skill-hint');
 
 skillButtons.forEach(function (button) {
   button.addEventListener('click', function () {
@@ -222,7 +221,6 @@ skillButtons.forEach(function (button) {
       other.setAttribute('aria-pressed', String(isOpen));
       document.getElementById(other.getAttribute('aria-controls')).hidden = !isOpen;
     });
-    skillHint.hidden = open;
     if (open) {
       document.querySelector('.skill-results').scrollIntoView({ block: 'nearest' });
     }

@@ -6,7 +6,7 @@
         <div class="publication-with-teaser"{{ with $e.id }} id="{{ . }}"{{ end }}>
 {{- with $e.figure }}
           <div class="publication-teaser">
-            <div class="teaser-container"><img src="{{ .src }}" alt="{{ .alt }}"{{ with images.Config (printf "/static/%s" .src) }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} loading="lazy"></div>
+            <div class="teaser-container"><img src="{{ partial "asset.html" .src }}" alt="{{ .alt }}"{{ with images.Config (printf "/static/%s" .src) }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} loading="lazy"></div>
           </div>
 {{- end }}
           <div class="publication-content">

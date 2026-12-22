@@ -33,6 +33,9 @@ clarity, not cleverness.
 5. Do not modify files unrelated to the task.
 6. The header and footer are partials; a change to one is a change to all
    pages.
+7. Link the style sheet, the script and pictures through
+   `layouts/partials/asset.html`, which adds a code that changes with the
+   file, so visitors never get an old copy from their cache.
 
 ## Visual direction
 
@@ -63,7 +66,7 @@ Skills, under Service (owner's request, 22 December 2026): rows of buttons
 from `data/skills.yaml`. Pressing one lists the projects, publications and
 open-source entries that name it in their own `skills` list, as buttons
 that open the right tab and go to the entry (`#iris` and so on); Back
-returns to Skills. Tag an entry with a skill only when its repository,
+returns to Skills. There is no hint text above or below the buttons. Tag an entry with a skill only when its repository,
 report or the owner's records show it, and ask her before tagging a paper
 with a tool or language.
 

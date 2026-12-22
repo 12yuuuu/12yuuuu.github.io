@@ -32,7 +32,6 @@
 {{- end }}
       </div>
       <div class="skill-results" aria-live="polite">
-        <p class="skill-hint">Select a skill to see where I used it.</p>
 {{- range hugo.Data.skills }}{{ range .items }}{{ if $found.Get . }}{{ $skill := . }}
         <div class="skill-result" id="skill-{{ anchorize . }}" hidden>
           <p class="skill-result-title">{{ . }}</p>

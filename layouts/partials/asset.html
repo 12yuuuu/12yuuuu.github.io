@@ -1,0 +1,5 @@
+{{- /* Address of a file in static/, with a short code made from its
+       contents: "js/main.js" gives "js/main.js?v=1a2b3c4d". The code changes
+       when the file does, so a browser never pairs a new page with an old
+       script, style sheet or picture from its cache. */}}
+{{- return printf "%s?v=%s" . (substr (md5 (readFile (printf "static/%s" .))) 0 8) }}

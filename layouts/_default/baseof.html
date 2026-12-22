@@ -16,7 +16,7 @@
   <!-- Fetch the heading font straight away, so headings don't switch
        font after the page has appeared. -->
   <link rel="preload" href="{{ $root }}assets/fonts/Absans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ $root }}css/style.css">
+  <link rel="stylesheet" href="{{ $root }}{{ partial "asset.html" "css/style.css" }}">
   <!-- Runs before anything is painted.
        1. Marks the page as JavaScript-enabled, so the theme button and
           the demo on the localized-certification page only appear when
