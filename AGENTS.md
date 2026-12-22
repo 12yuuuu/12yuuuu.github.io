@@ -100,16 +100,19 @@ Rules from the owner's experience bank:
   papers)" so the author name can be matched; the owner's title is
   "MEng Student @ University of Toronto ECE" only. She takes part in a
   research project at LCRAIN (York University) but asked that it not
-  appear as a title, role or project on the site, and the ECE1388 team
-  chip is not listed either, nor the ECE1388 SRAM decoder and CMOS
-  inverter projects; do not write "TSMC 65 nm" anywhere. Never write "accepted" until the owner has the
+  appear as a title, role or project on the site. The ECE1388 team chip,
+  IRIS, was added at her request on 21 December 2026 (finished, public
+  repository): say it is a team of five, list only her own blocks, and
+  write "65 nm" without the foundry. The ECE1388 SRAM decoder and CMOS
+  inverter projects are still not listed; do not write "TSMC 65 nm"
+  anywhere. Never write "accepted" until the owner has the
   notification. GenPose's old 95.83 AP25 figure must never return; the
   paper says 85.90.
 * Open source lists only merged pull requests, with the merge date; the owner does not want open, draft or
   in-progress work on the site. Check the PR page itself on github.com
   before adding one (the REST API answered stale data for axi #455 on
   18 November 2026; the page showed it merged on 11 November). Merged as
-  of 18 November 2026: axi #455, xls #5163, MONAI #9143, model-zoo #791
+  of 21 December 2026 (checked in the upstream commit history): axi #455, xls #5163, MONAI #9143, model-zoo #791
   and Code-a-Chip #215, which appears once, under Projects.
 * AXI #455: the maintainers dropped the testbench, so write "validated with
   a local testbench", not "added a testbench". Every project has a figure
@@ -118,8 +121,12 @@ Rules from the owner's experience bank:
   a GPU. The CPU and GPU baselines of the convolution engine were provided
   by the course. The PUF cell of the CIM chip is a teammate's; the owner
   ran Monte Carlo on it.
-* The ECE1756 Lab 3 RAM-mapping tool is not on the site until the owner
-  has rewritten it as her own and submitted the report.
+* The ECE1756 Lab 3 RAM mapper (submitted 3 December 2026) and the Lab 4
+  routing study (submitted 19 December 2026) were added at the owner's
+  request on 21 December 2026. Say "optimal among the tool's options",
+  never "optimal". Full-device throughput in Lab 2 is a projection.
+* The liver-volumetry paper is "Manuscript in preparation" since December
+  2026, not under review.
 * Only the honors listed in `data/cv.yaml`; there is no Dean's List. The
   NCKU EE Alumni Scholarship semesters are 2022 Spring, 2023 Fall, 2024
   Spring, 2024 Fall and 2025 Fall, as the owner gave them.

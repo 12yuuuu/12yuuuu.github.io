@@ -7,6 +7,9 @@ courses:
     list:
       - { code: ECE1756, title: "Reconfigurable Computing and FPGA Architecture", url: "https://sgs.calendar.utoronto.ca/course/ece1756h" }
       - { code: ECE1388, title: "VLSI Design Methodology", url: "https://sgs.calendar.utoronto.ca/course/ece1388h" }
+  - term: "2027 Winter"
+    list:
+      - { code: ECE1762, title: "Algorithms and Data Structures", url: "https://sgs.calendar.utoronto.ca/course/ece1762h" }
 
 education:
   - date: "2026 – 2028"

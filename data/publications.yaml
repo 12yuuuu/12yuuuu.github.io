@@ -22,7 +22,7 @@
 
 - title: "Task-Aware Multi-Model Probability Fusion with Uncertainty-Guided Review for Reliable Liver Volumetry"
   authors: [Kuan-Yu Liu, Chia-Hsun Wu, Chiu-Han Hsiao]
-  meta: "Under review, 2026 · first author"
+  meta: "Manuscript in preparation, 2026 · first author"
   summary: "Task-aware fusion of four 2D, 2.5D and 3D U-Nets raises Dice to 0.9438 and cuts volume error from 101.6 to 69.7 mL; sending the riskiest 10% of predictions to clinicians cuts false negatives from 4.18% to 1.49%."
 
 - title: "A Motor-Cognitive Performance Assessment System Based on Markerless Pose Estimation and Real-Time Computer Vision"
