@@ -124,7 +124,11 @@ Rules from the owner's experience bank:
   repository): say it is a team of five, list only her own blocks, and
   write "65 nm" without the foundry. The ECE1388 SRAM decoder and CMOS
   inverter projects are still not listed; do not write "TSMC 65 nm"
-  anywhere. Never write "accepted" until the owner has the
+  anywhere. The one exception is `static/reports/iris.html`, a copy of the
+  team's public final report put here at the owner's request on
+  22 December 2026: some figures and process details were left
+  out on purpose at her request on 23 December 2026. Do not add them back,
+  and do not copy a newer version of the report over it. Never write "accepted" until the owner has the
   notification. GenPose's old 95.83 AP25 figure must never return; the
   paper says 85.90.
 * Open source lists only merged pull requests, with the merge date; the owner does not want open, draft or

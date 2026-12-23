@@ -13,7 +13,7 @@
   meta: "ECE1388, Prof. Roman Genov · team of five · 65 nm, layout and simulation · Fall 2026"
   links:
     - { label: code, url: "https://github.com/hans01c/IRIS" }
-    - { label: report, url: "https://raw.githack.com/hans01c/IRIS/main/reports/final_report/ECE1388_final_report.html" }
+    - { label: report, url: "reports/iris.html" }
   figure:
     src: assets/projects/iris-core.png
     alt: "Full-chip layout of IRIS: a ring of I/O pads around the core, which has three memory macros on the left and the synthesized logic on the right."
